@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Français: Viagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8 flex flex-col items-center">
+
+    <div id="quiz-container" class="max-w-2xl w-full space-y-6">
+        <div class="flex flex-col items-center justify-center mt-20">
+            <p class="text-slate-500 font-medium">Chargement du quiz...</p>
+            <p class="text-xs text-slate-400 mt-2">(Se esta tela não sumir, verifique sua conexão com a internet)</p>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+          {
+            letter: 'A', item: 'Un sac à dos', question: "Pourquoi on utilise un sac à dos ?",
+            options: ["On utilise un sac à dos pour mettre des livres et des vêtements.", "On utilise un sac à dos pour manger au restaurant avec les amis.", "On utilise un sac à dos pour dormir dans l'avion.", "On utilise un sac à dos pour étudier le français."],
+            correct: 0, hint: "On met des objets dedans pour les porter sur le dos.",
+            correctFeedback: "Correct ! Cette phrase est correcte parce que le verbe 'mettre' est bien utilisé.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. On ne dort pas dans un sac à dos !"
+          },
+          {
+            letter: 'A', item: 'Un sac à dos', question: "Comment on dit en français : 'Eu preparo a mochila para viajar.'",
+            options: ["Je préparons le sac à dos pour voyager.", "Je prépares le sac à dos pour voyager.", "Je prépare le sac à dos pour voyager.", "Je préparer le sac à dos pour voyager."],
+            correct: 2, hint: "Regarde bien la terminaison du verbe 'préparer' au présent avec 'Je'.",
+            correctFeedback: "Correct ! Avec 'Je', la terminaison des verbes en -ER est 'e'.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. Le problème ici est la conjugaison du verbe."
+          },
+          {
+            letter: 'B', item: 'Une valise', question: "À quoi sert une valise ?",
+            options: ["Ça sert à regarder des films à la télévision.", "Ça sert à transporter des vêtements pour un voyage.", "Ça sert à acheter des billets de train à la gare.", "Ça sert à conduire une voiture dans la ville."],
+            correct: 1, hint: "C'est un objet rectangulaire pour les habits.",
+            correctFeedback: "Correct ! C'est l'objet principal pour les vêtements en voyage.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. Une valise n'a pas d'écran pour les films !"
+          },
+          {
+            letter: 'B', item: 'Une valise', question: "Comment on dit en français : 'Nós organizamos a mala.'",
+            options: ["Nous organisons la valise.", "Nous organison la valise.", "Nous organisez la valise.", "Nous organison le valise."],
+            correct: 0, hint: "Le verbe est 'organiser' et le mot 'valise' est féminin.",
+            correctFeedback: "Correct ! 'Nous' prend toujours la terminaison 'ons' et 'valise' est féminin.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. Attention à l'orthographe de 'ons' et au genre de 'la'."
+          },
+          {
+            letter: 'C', item: "Un billet d'avion", question: "Pourquoi on utilise un billet d'avion ?",
+            options: ["On utilise un billet d'avion pour lire un livre dans le parc.", "On utilise un billet d'avion pour manger dans un petit café.", "On utilise un billet d'avion pour appeler un ami au téléphone.", "On utilise un billet d'avion pour monter dans l'avion et voyager."],
+            correct: 3, hint: "C'est le document nécessaire pour monter dans l'appareil.",
+            correctFeedback: "Correct ! Sans billet, on ne peut pas monter dans l'avion.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. On n'utilise pas un billet pour appeler quelqu'un."
+          },
+          {
+            letter: 'C', item: "Un billet d'avion", question: "Comment on dit en français : 'Eles compram uma passagem de avião.'",
+            options: ["Ils achètes un billet d'avion.", "Ils achetont un billet d'avion.", "Ils achètent un billet d'avion.", "Ils achète un billet d'avion."],
+            correct: 2, hint: "Attention à la terminaison du verbe 'acheter' avec 'Ils'.",
+            correctFeedback: "Correct ! Les verbes avec 'ils/elles' se terminent par 'ent'.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Ils' demande la terminaison 'ent'."
+          },
+          {
+            letter: 'D', item: 'Un sac à main', question: "Pourquoi les femmes utilisent un sac à main ?",
+            options: ["Les femmes utilisent un sac à main pour mettre des chaussures de sport.", "Les femmes utilisent un sac à main pour organiser des objets personnels.", "Les femmes utilisent un sac à main pour nager dans la piscine.", "Les femmes utilisent un sac à main pour cuisiner un dîner."],
+            correct: 1, hint: "C'est pour les petits objets comme le téléphone ou le portefeuille.",
+            correctFeedback: "Correct ! Le sac à main sert à l'organisation quotidienne.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. On ne cuisine pas avec un sac !"
+          },
+          {
+            letter: 'D', item: 'Un sac à main', question: "Comment on dit en français : 'Ela procura a bolsa dela.'",
+            options: ["Elle cherches son sac à main.", "Elle chercher son sac à main.", "Elle cherche sa sac à main.", "Elle cherche son sac à main."],
+            correct: 3, hint: "Le mot 'sac' est toujours masculin, même si c'est 'dela'.",
+            correctFeedback: "Correct ! Comme 'sac' est masculin, on utilise 'son'.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Sac' est masculin, donc 'sa' est incorrect."
+          },
+          {
+            letter: 'E', item: 'Un avion', question: "L'avion est utile pour faire quoi ?",
+            options: ["Pour courir dans le stade de football.", "Pour voyager lentement entre deux villes.", "Pour voyager rapidement entre deux pays.", "Pour aller au restaurant mexicain."],
+            correct: 2, hint: "C'est un moyen de transport qui va très vite dans le ciel.",
+            correctFeedback: "Correct ! L'avion est le moyen le plus rapide pour les longues distances.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. L'avion n'est pas fait pour courir !"
+          },
+          {
+            letter: 'E', item: 'Un avion', question: "Comment on dit en français : 'Você sobe no avião antes dele.'",
+            options: ["Tu monte dans l'avion avant lui.", "Tu montes dans l'avion avant lui.", "Tu montent no avion après lui.", "Tu montes dans l'avion après lui."],
+            correct: 1, hint: "La traduction de 'antes' est 'avant'.",
+            correctFeedback: "Correct ! 'Tu' prend toujours un 's' et 'avant' veut dire 'antes'.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Monte' sans 's' est pour 'Je' ou 'Il'."
+          },
+          {
+            letter: 'F', item: 'Un voyageur', question: "Que fait normalement un voyageur ?",
+            options: ["Il travaille toujours dans un bureau fixe.", "Il visite des musées et prend des photos.", "Il reste toute la journée dans sa maison.", "Il répare des voitures dans un garage."],
+            correct: 1, hint: "C'est quelqu'un qui découvre de nouveaux endroits.",
+            correctFeedback: "Correct ! Le voyageur explore et documente son voyage.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. Un voyageur ne reste pas à la maison !"
+          },
+          {
+            letter: 'F', item: 'Un voyageur', question: "Comment on dit en français : 'Eu mostro o mapa ao viajante.'",
+            options: ["Je montres la carte au voyageur.", "Je montrons la carte au voyageur.", "Je montre le carte au voyageur.", "Je montre la carte au voyageur."],
+            correct: 3, hint: "Le mot 'carte' est féminin en français.",
+            correctFeedback: "Correct ! 'Je montre' (sans s) et 'la carte' (féminin).",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Carte' est féminin, utilisez 'la'."
+          },
+          {
+            letter: 'G', item: 'Un sac', question: "Pourquoi une personne achète un sac ?",
+            options: ["Je pense que c'est pour acheter des légumes.", "Je pense que c'est pour montrer à tout le monde.", "Je pense que c'est pour voyager ou aller au sport.", "Je pense que c'est pour mettre des chaussures."],
+            correct: 2, hint: "C'est un objet polyvalent pour le transport.",
+            correctFeedback: "Correct ! Le sac est essentiel pour transporter ses affaires.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. On achète rarement un sac juste pour le montrer."
+          },
+          {
+            letter: 'G', item: 'Un sac', question: "Comment on dit en français : 'Nós subimos as escadas com a bolsa.'",
+            options: ["Nous montons les escaliers avec le sac.", "Nous montons les escaliers avec la sac.", "Nous montent les escaliers avec le sac.", "Nous montez les escaliers avec le sac."],
+            correct: 0, hint: "Le mot 'sac' est masculin.",
+            correctFeedback: "Correct ! 'Nous montons' et 'le sac' sont les formes correctes.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. Attention au genre de 'sac'."
+          },
+          {
+            letter: 'H', item: 'Un aéroport', question: "À quoi sert un aéroport ?",
+            options: ["Ça sert à acheter des légumes frais.", "Ça sert à faire du sport.", "Ça sert à prendre un taxi pour le travail.", "Ça sert à prendre un avion et partir en voyage."],
+            correct: 3, hint: "C'est le point de départ des vols.",
+            correctFeedback: "Correct ! C'est l'infrastructure pour les voyages aériens.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. On ne va pas à l'aéroport pour faire du sport."
+          },
+          {
+            letter: 'H', item: 'Un aéroport', question: "Comment on dit en français : 'Eles chegam no aeroporto.'",
+            options: ["Ils arrive à l'aéroport.", "Ils arrivent à l'aéroport.", "Ils arrivons à l'aéroport.", "Ils arrivent à le aéroport."],
+            correct: 1, hint: "La terminaison pour 'Ils' est 'ent'.",
+            correctFeedback: "Correct ! 'Arrivent' est la conjugaison correcte pour la troisième personne du pluriel.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Arrivons' est pour 'Nous'."
+          },
+          {
+            letter: 'I', item: 'Un billet de train', question: "Pourquoi on utilise un billet de train ?",
+            options: ["On utilise un billet de train pour prendre un avion.", "On utilise un billet de train pour prendre un train.", "On utilise un billet de train pour voyager en bus.", "On utilise un billet de train pour conduire une voiture."],
+            correct: 1, hint: "Le nom de l'objet donne la réponse !",
+            correctFeedback: "Correct ! Le billet de train est pour... le train !",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. Un billet de train ne sert pas pour l'avion."
+          },
+          {
+            letter: 'I', item: 'Un billet de train', question: "Comment on dit en français : 'Você prepara as passagens de trem.'",
+            options: ["Tu prépares les billets de train.", "Tu prépare les billets de train.", "Tu prépares las billet de train.", "Tu préparer les billets de train."],
+            correct: 0, hint: "Le pluriel de 'le billet' est 'les billets'.",
+            correctFeedback: "Correct ! 'Tu prépares' avec 's' et 'les billets' au pluriel.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Las' n'existe pas en français !"
+          },
+          {
+            letter: 'J', item: 'Des bagages', question: "À quoi servent les bagages ?",
+            options: ["Ça sert à lire des informations.", "Ça sert à organiser les papiers.", "Ça sert à transporter les choses nécessaires.", "Ça sert à chanter des chansons."],
+            correct: 2, hint: "C'est l'ensemble de vos affaires.",
+            correctFeedback: "Correct ! Les bagages contiennent tout ce dont vous avez besoin.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. On ne chante pas avec des bagages."
+          },
+          {
+            letter: 'J', item: 'Des bagages', question: "Comment on dit en français : 'Vocês organizam as bagagens.'",
+            options: ["Vous organisont les bagages.", "Vous organises les bagages.", "Vous organisez les bagages.", "Vous organisez la bagages."],
+            correct: 2, hint: "La terminaison pour 'Vous' est 'ez'.",
+            correctFeedback: "Correct ! 'Vous' se conjugue avec 'ez' à la fin.",
+            incorrectFeedback: "Ce n’est pas la bonne réponse. 'Organisont' n'existe pas."
+          }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let showHint = false;
+        let isAnswered = false;
+        let score = 0;
+
+        const container = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            if (currentQuestion >= quizData.length) {
+                renderEndScreen();
+                return;
+            }
+
+            const currentData = quizData[currentQuestion];
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+
+            let optionsHtml = currentData.options.map((option, idx) => {
+                let btnClass = "border-slate-100 bg-white text-slate-600 hover:border-slate-200";
+                let badgeClass = "bg-slate-100 text-slate-400";
+                let iconHtml = "";
+
+                if (selectedOption === idx) {
+                    if (isAnswered) {
+                        if (idx === currentData.correct) {
+                            btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900";
+                            badgeClass = "bg-emerald-500 text-white";
+                        } else {
+                            btnClass = "border-rose-500 bg-rose-50 text-rose-900";
+                            badgeClass = "bg-rose-500 text-white";
+                        }
+                    } else {
+                        btnClass = "border-indigo-500 bg-indigo-50 text-indigo-900";
+                        badgeClass = "bg-indigo-500 text-white";
+                    }
+                } else if (isAnswered && idx === currentData.correct) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900";
+                    badgeClass = "bg-emerald-500 text-white";
+                }
+
+                if (isAnswered && idx === currentData.correct) {
+                    iconHtml = `<i data-lucide="check-circle" class="text-emerald-500 w-5 h-5"></i>`;
+                } else if (isAnswered && selectedOption === idx && idx !== currentData.correct) {
+                    iconHtml = `<i data-lucide="x-circle" class="text-rose-500 w-5 h-5"></i>`;
+                }
+
+                return `
+                    <button ${isAnswered ? 'disabled' : ''} onclick="selectOption(${idx})" class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between cursor-pointer ${btnClass}">
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${badgeClass}">
+                                ${String.fromCharCode(65 + idx)}
+                            </span>
+                            <span class="font-medium">${option}</span>
+                        </div>
+                        ${iconHtml}
+                    </button>
+                `;
+            }).join('');
+
+            let hintHtml = '';
+            if (!showHint && !isAnswered) {
+                hintHtml = `
+                    <button onclick="toggleHint()" class="flex items-center gap-2 text-indigo-600 text-sm font-semibold hover:text-indigo-700 transition cursor-pointer">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i> Astuce
+                    </button>
+                `;
+            } else if (showHint && !isAnswered) {
+                hintHtml = `
+                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-xl text-amber-800 text-sm">
+                        <p class="font-bold mb-1 italic text-xs uppercase opacity-70">Astuce :</p>
+                        <p>${currentData.hint}</p>
+                    </div>
+                `;
+            }
+
+            let feedbackHtml = '';
+            if (isAnswered) {
+                const isCorrect = selectedOption === currentData.correct;
+                feedbackHtml = `
+                    <div class="mt-6 p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50 text-emerald-800 border-emerald-100' : 'bg-rose-50 text-rose-800 border-rose-100'}">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="${isCorrect ? 'check-circle' : 'x-circle'}" class="mt-1 flex-shrink-0 w-5 h-5"></i>
+                            <div>
+                                <p class="font-bold mb-1">${isCorrect ? "Correct !" : "Oups !"}</p>
+                                <p class="text-sm">${isCorrect ? currentData.correctFeedback : currentData.incorrectFeedback}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded-md mb-1 uppercase tracking-tight">
+                            Bloc ${currentData.letter} - ${currentData.item}
+                        </span>
+                        <h1 class="text-2xl font-bold text-slate-800">Quiz de Français A1/A2</h1>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-slate-400">Question ${currentQuestion + 1} / ${quizData.length}</p>
+                    </div>
+                </div>
+                
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-indigo-600 h-full transition-all duration-500 ease-out" style="width: ${progress}%"></div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-8">
+                    <div class="mb-8">
+                        <p class="text-lg md:text-xl font-medium text-slate-700 leading-relaxed">${currentData.question}</p>
+                    </div>
+                    <div class="space-y-3">${optionsHtml}</div>
+                    <div class="mt-6">${hintHtml}</div>
+                    ${feedbackHtml}
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <div>
+                        ${currentQuestion > 0 && !isAnswered ? `
+                            <button onclick="prevQuestion()" class="text-slate-400 hover:text-slate-600 p-2 transition cursor-pointer">
+                                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                    <div class="flex gap-4">
+                        ${!isAnswered ? `
+                            <button onclick="checkAnswer()" ${selectedOption === null ? 'disabled' : ''} class="px-8 py-3 rounded-xl font-bold transition duration-200 cursor-pointer ${selectedOption !== null ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                                Vérifier
+                            </button>
+                        ` : `
+                            <button onclick="nextQuestion()" class="px-8 py-3 bg-slate-800 text-white rounded-xl font-bold shadow-lg shadow-slate-200 hover:bg-slate-900 transition duration-200 flex items-center gap-2 cursor-pointer">
+                                ${currentQuestion < quizData.length - 1 ? 'Continuer' : 'Voir le score'}
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        `}
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-6 py-6 opacity-20 grayscale">
+                    <i data-lucide="plane" class="w-6 h-6"></i> 
+                    <i data-lucide="train" class="w-6 h-6"></i> 
+                    <i data-lucide="briefcase" class="w-6 h-6"></i> 
+                    <i data-lucide="map-pin" class="w-6 h-6"></i> 
+                    <i data-lucide="user" class="w-6 h-6"></i> 
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                </div>
+            `;
+
+            // Garante que os ícones renderizem
+            if(window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        function renderEndScreen() {
+            container.innerHTML = `
+                <div class="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 text-center mx-auto">
+                    <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="check-circle" class="text-indigo-600 w-10 h-10"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2">Quiz Terminé !</h2>
+                    <p class="text-slate-500 mb-6">Félicitations pour avoir terminé le quiz de voyage.</p>
+                    <div class="bg-slate-50 rounded-2xl p-6 mb-8 mt-4">
+                        <p class="text-sm uppercase tracking-wider text-slate-400 font-semibold mb-1">Votre Score</p>
+                        <p class="text-5xl font-black text-indigo-600">${score} / ${quizData.length}</p>
+                    </div>
+                    <button onclick="restartQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        Recommencer le Quiz
+                    </button>
+                </div>
+            `;
+            if(window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        // Funções globais ativadas pelos botões
+        window.selectOption = function(index) {
+            if (isAnswered) return;
+            selectedOption = index;
+            renderQuiz();
+        };
+
+        window.checkAnswer = function() {
+            if (selectedOption === null || isAnswered) return;
+            isAnswered = true;
+            if (selectedOption === quizData[currentQuestion].correct) {
+                score++;
+            }
+            renderQuiz();
+        };
+
+        window.nextQuestion = function() {
+            currentQuestion++;
+            selectedOption = null;
+            showHint = false;
+            isAnswered = false;
+            renderQuiz();
+        };
+
+        window.prevQuestion = function() {
+            if (currentQuestion > 0 && !isAnswered) {
+                currentQuestion--;
+                selectedOption = null;
+                showHint = false;
+                isAnswered = false;
+                renderQuiz();
+            }
+        };
+
+        window.toggleHint = function() {
+            showHint = true;
+            renderQuiz();
+        };
+
+        window.restartQuiz = function() {
+            currentQuestion = 0;
+            selectedOption = null;
+            showHint = false;
+            isAnswered = false;
+            score = 0;
+            renderQuiz();
+        };
+
+        // Inicia o app apenas depois que a página e os scripts terminarem de carregar
+        window.onload = function() {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
